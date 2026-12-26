@@ -1,0 +1,37 @@
+# Local design iterations kept before version control
+/kicad/
+/kicad-v0.[6-9]/
+/kicad-v0.1[0-5]/
+/CNC-3018-v0.15/
+/*.zip
+
+# KiCad local state and recovery files
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-backups/
+_autosave-*
+~*.lck
+*.lck
+fp-info-cache
+*.bak
+*~
+
+# Workstation-specific CAM output
+*.ngc
+*.gcode
+*.nc
+*.tap
+*.probe
+*.map
+
+# Local files
+.DS_Store
+._*
+.env
+.env.*
+__pycache__/
+.venv/
+
+# Duplicate of the schematic preview in the repository root
+/kicad-v0.16/laser.svg

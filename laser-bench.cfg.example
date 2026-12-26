@@ -1,0 +1,66 @@
+# 0.16 • Waveshare RP2040-Zero • CAN RX GP29 / TX GP28
+# Только для испытаний с ОТСОЕДИНЁННОЙ N40630.
+# Вставить UUID RP2040-Zero вместо маркера, включать лишь в профиль сменной головы.
+[mcu laser]
+canbus_uuid: REPLACE_WITH_RP2040_ZERO_UUID
+canbus_interface: can0
+
+[pwm_tool laser_pwm]
+pin: laser:gpio10
+hardware_pwm: True
+cycle_time: 0.001
+value: 0
+shutdown_value: 0
+maximum_mcu_duration: 0.5
+
+# GP12 в режиме pwm_tool ради контроля связи. Только 0 или 1!
+# Промежуточное заполнение на катушке реле недопустимо.
+[pwm_tool laser_arm]
+pin: laser:gpio12
+hardware_pwm: True
+cycle_time: 0.001
+value: 0
+shutdown_value: 0
+maximum_mcu_duration: 0.5
+
+[gcode_macro LASER_OFF]
+gcode:
+    SET_PIN PIN=laser_pwm VALUE=0
+    SET_PIN PIN=laser_arm VALUE=0
+
+# На J2 только нагрузка и осциллограф. Сначала тест запрета,
+# затем подача 12 В с нулевым ШИМ и тест 10% на 50 мс.
+[gcode_macro BENCH_NEJE_WITHOUT_HEAD]
+gcode:
+    LASER_OFF
+    G4 P250
+    SET_PIN PIN=laser_pwm VALUE=0.1
+    G4 P50
+    SET_PIN PIN=laser_pwm VALUE=0
+    G4 P100
+    SET_PIN PIN=laser_arm VALUE=1
+    G4 P500
+    SET_PIN PIN=laser_pwm VALUE=0.1
+    G4 P50
+    SET_PIN PIN=laser_pwm VALUE=0
+    G4 P100
+    LASER_OFF
+    M400
+
+# Датчики проверять при отсоединённой N40630, без G28 и движения.
+# Сначала убедиться, что в профиле нет другого [probe] или BLTouch.
+# J3, SN04-N NPN NO. QUERY_PROBE должен показать open без металла
+# и TRIGGERED при поднесении металлической мишени.
+# 0.0 временно, только для опроса. До перемещений откалибровать X, Y, Z.
+# Этот пример сохраняет действующий концевик Z.
+[probe]
+pin: !laser:gpio13
+z_offset: 0.0
+
+# J4, Lerdge. В существующем [stepper_x] заменить только endstop_pin.
+# Не добавлять второй раздел [stepper_x].
+# endstop_pin: laser:gpio27
+# QUERY_ENDSTOPS должен показать x:open со свободной щелью,
+# x:TRIGGERED с перекрытой. Если наоборот, применить инверсию
+# endstop_pin: !laser:gpio27
+# Перезапустить Klipper и проверить оба состояния до любых движений.

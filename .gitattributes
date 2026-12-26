@@ -1,0 +1,14 @@
+* text=auto
+*.png binary
+*.dxf -text
+*.gbr -text
+*.gbrjob -text
+*.drl -text
+*.kicad_pcb -text
+*.kicad_sch -text
+*.kicad_mod -text
+*.kicad_sym -text
+*.svg linguist-generated=true
+*.gbr linguist-generated=true
+*.drl linguist-generated=true
+*.dxf linguist-generated=true

@@ -1,0 +1,13 @@
+M48
+; Tooling or drill group, absolute millimeters
+FMAT,2
+METRIC
+G90
+T1C1.200
+%
+G05
+T1
+X12.50000Y21.10000
+X12.50000Y18.56000
+X12.50000Y16.02000
+M30
