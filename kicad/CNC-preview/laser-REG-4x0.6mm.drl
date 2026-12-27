@@ -1,0 +1,15 @@
+M48
+; NEJE v0.16 / 4 optical crosses / 60 x 90 mm stock
+; KiCad Gerber coordinates, stock origin (90,-148)
+FMAT,2
+METRIC
+G90
+T1C0.600
+%
+G05
+T1
+X95.00000Y-130.00000
+X145.00000Y-130.00000
+X145.00000Y-76.00000
+X95.00000Y-76.00000
+M30

@@ -1,0 +1,15 @@
+M48
+; NEJE v0.16 / 4 optical crosses / 60 x 90 mm stock
+; Datum lower left, F facing up, USB at top
+FMAT,2
+METRIC
+G90
+T1C0.600
+%
+G05
+T1
+X5.00000Y18.00000
+X55.00000Y18.00000
+X55.00000Y72.00000
+X5.00000Y72.00000
+M30

@@ -1,6 +1,8 @@
 ref,X_F_mm,Y_mm,finished_mm,operation,tool_mm,file
-REG,30,6,3,bore,2,00-REG-D3-MILL2.dxf
-REG,30,84,3,bore,2,00-REG-D3-MILL2.dxf
+REG1,5,18,0.6,drill,0.6,00-REG-4x0.6mm.drl
+REG2,55,18,0.6,drill,0.6,00-REG-4x0.6mm.drl
+REG3,55,72,0.6,drill,0.6,00-REG-4x0.6mm.drl
+REG4,5,72,0.6,drill,0.6,00-REG-4x0.6mm.drl
 W6,14.77,18.55,0.7,drill,0.7,03-F-DRILL-0.7.drl
 W7,26.65,28.5,0.7,drill,0.7,03-F-DRILL-0.7.drl
 W5,28.1,73.8,0.7,drill,0.7,03-F-DRILL-0.7.drl
